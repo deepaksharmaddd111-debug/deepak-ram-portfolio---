@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deepak Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 10%;
+    animation: slideDown 1s ease;
+}
+
+nav h2{
+    color:#00f7ff;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li:hover{
+    color:#00f7ff;
+}
+
+/* Hero Section */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:80px 10%;
+}
+
+.hero-text{
+    max-width:50%;
+    animation: fadeInLeft 1.5s ease;
+}
+
+.hero-text h1{
+    font-size:45px;
+}
+
+.hero-text span{
+    color:#00f7ff;
+}
+
+.hero-text p{
+    margin:20px 0;
+}
+
+.btn{
+    padding:10px 25px;
+    background:#00f7ff;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* Image */
+.hero-img img{
+    width:300px;
+    border-radius:50%;
+    box-shadow:0 0 30px #00f7ff;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes slideDown{
+    from{transform:translateY(-50px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+@keyframes fadeInLeft{
+    from{transform:translateX(-50px); opacity:0;}
+    to{transform:translateX(0); opacity:1;}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero-text{
+        max-width:100%;
+    }
+    .hero-img{
+        margin-top:40px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <h2>Deepak</h2>
+    <ul>
+        <li>Home</li>
+        <li>About</li>
+        <li>Projects</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Hello, I'm <span id="typing"></span></h1>
+        <p>NEET Aspirant & Future Developer 🚀</p>
+        <button class="btn">Contact Me</button>
+    </div>
+
+    <div class="hero-img">
+        <img src="https://via.placeholder.com/300" alt="Profile Image">
+    </div>
+</section>
+
+<script>
+const text = "Deepak Sharma";
+let index = 0;
+
+function typeEffect(){
+    if(index < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect,100);
+    }
+}
+typeEffect();
+</script>
+
+</body>
+</html>
